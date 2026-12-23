@@ -1,0 +1,611 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private institutional user account record including PII (email) and RBAC role.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "professor", "student"]
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "program": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9\\-/]+$"
+        },
+        "semester": {
+          "type": "integer",
+          "description": "1 to 8 for students, 0 for faculty/admins."
+        },
+        "onboardingComplete": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "department", "program", "identifier", "semester", "onboardingComplete", "createdAt", "updatedAt"]
+    },
+    "DirectoryEntry": {
+      "title": "DirectoryEntry",
+      "description": "Non-PII academic roster entry readable by faculty and admins for grading and scheduling.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "professor", "student"]
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "program": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9\\-/]+$"
+        },
+        "semester": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "department", "program", "identifier", "semester", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative administrator allowlist document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "University academic subject/course entry.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "program": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "semester": {
+          "type": "integer"
+        },
+        "credits": {
+          "type": "integer"
+        },
+        "professorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "professorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "maxInternal": {
+          "type": "integer"
+        },
+        "maxExternal": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "name", "department", "program", "semester", "credits", "professorUid", "professorName", "maxInternal", "maxExternal", "createdAt", "updatedAt"]
+    },
+    "ExamSchedule": {
+      "title": "ExamSchedule",
+      "description": "Scheduled university examination slot.",
+      "type": "object",
+      "properties": {
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "subjectName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "program": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "semester": {
+          "type": "integer"
+        },
+        "examDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "room": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "invigilatorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "session": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["subjectId", "subjectCode", "subjectName", "department", "program", "semester", "examDate", "startTime", "endTime", "room", "invigilatorName", "session", "published", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "GradeRecord": {
+      "title": "GradeRecord",
+      "description": "Student examination grade computed on the 10-point Indian CBCS scale.",
+      "type": "object",
+      "properties": {
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subjectCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "subjectName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "program": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "semester": {
+          "type": "integer"
+        },
+        "credits": {
+          "type": "integer"
+        },
+        "session": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "internalMarks": {
+          "type": "number"
+        },
+        "externalMarks": {
+          "type": "number"
+        },
+        "totalMarks": {
+          "type": "number"
+        },
+        "gradeLetter": {
+          "type": "string",
+          "enum": ["O", "A+", "A", "B+", "B", "C", "P", "F"]
+        },
+        "gradePoint": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pass", "Fail"]
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "professorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentUid", "studentName", "rollNumber", "subjectId", "subjectCode", "subjectName", "department", "program", "semester", "credits", "session", "internalMarks", "externalMarks", "totalMarks", "gradeLetter", "gradePoint", "status", "published", "professorUid", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "ReEvaluation": {
+      "title": "ReEvaluation",
+      "description": "Student re-evaluation and grade appeal workflow record.",
+      "type": "object",
+      "properties": {
+        "gradeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "rollNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "subjectCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "subjectName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "professorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "previousTotal": {
+          "type": "number"
+        },
+        "previousGrade": {
+          "type": "string",
+          "enum": ["O", "A+", "A", "B+", "B", "C", "P", "F"]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Under Review", "Approved", "Rejected"]
+        },
+        "revisedInternal": {
+          "type": "number"
+        },
+        "revisedExternal": {
+          "type": "number"
+        },
+        "reviewerRemarks": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "reviewedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["gradeId", "studentUid", "studentName", "rollNumber", "subjectCode", "subjectName", "department", "professorUid", "previousTotal", "previousGrade", "reason", "status", "reviewerRemarks", "reviewedByUid", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time notification scoped to a specific user or broadcast audience.",
+      "type": "object",
+      "properties": {
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "audience": {
+          "type": "string",
+          "enum": ["user", "all", "student", "professor", "admin"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Schedule", "Grade", "Appeal", "System"]
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipientUid", "audience", "title", "message", "category", "read", "senderUid", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public Contact Us inquiry submitted from the university landing site.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Reviewed", "Resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["fullName", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "SystemMeta": {
+      "title": "SystemMeta",
+      "description": "Sentinel metadata document preventing duplicate demo seeding.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "seededByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "seededByUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with RBAC role and PII isolation."
+    },
+    "/studentDirectory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryEntry" },
+      "description": "Non-PII student/faculty roster visible to faculty and admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authoritative admin UID registry."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Academic subject catalog across university departments."
+    },
+    "/examSchedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ExamSchedule" },
+      "description": "Master examination timetable and hall assignments."
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/GradeRecord" },
+      "description": "Student marks and computed 10-point CBCS grades."
+    },
+    "/reEvaluations/{appealId}": {
+      "schema": { "$ref": "#/entities/ReEvaluation" },
+      "description": "Student grade re-evaluation and appeal requests."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Real-time notifications scoped by recipient or broadcast audience."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Public inquiries submitted through the Contact Us page."
+    },
+    "/systemMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/SystemMeta" },
+      "description": "System sentinel records (e.g., demo seed lock)."
+    }
+  }
+}

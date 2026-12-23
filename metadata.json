@@ -1,0 +1,6 @@
+{
+  "name": "Sri Sai University — Examination Portal",
+  "description": "University examination management system for Sri Sai University, Palampur featuring 10-point CBCS grading, schedule tracking, role-based access, real-time notifications, analytics, PDF report cards & admit cards, CSV exports, and re-evaluation workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
