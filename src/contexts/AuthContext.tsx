@@ -11,7 +11,7 @@ import {
   User,
 } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp, writeBatch } from 'firebase/firestore';
-import { auth, db, googleProvider, handleFirestoreError, OperationType, testConnection } from '../lib/firebase';
+import { activeFirebaseProjectId, auth, db, googleProvider, handleFirestoreError, OperationType, testConnection } from '../lib/firebase';
 import { BOOTSTRAPPED_ADMIN_EMAIL, UserProfile, UserRole } from '../lib/types';
 
 interface OnboardingInput {
@@ -57,6 +57,13 @@ function isBootstrappedAdminUser(u: User | null): boolean {
 
 function mapFirebaseAuthError(err: unknown): string {
   const raw = err instanceof Error ? err.message : String(err);
+  const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+  if (raw.includes('auth/unauthorized-domain')) {
+    return `Domain "${host}" is not authorized in Firebase project "${activeFirebaseProjectId}". Open Firebase Console → Authentication → Settings → Authorized domains → Add domain and add "${host}" (wait 1–2 minutes, then retry).`;
+  }
+  if (raw.includes('auth/popup-blocked')) {
+    return `Sign-in popup was blocked by your browser for "${host}". Allow popups for this site or sign in using Email & Password above.`;
+  }
   if (raw.includes('auth/operation-not-allowed')) {
     return 'Email/Password sign-in is not enabled yet in Firebase Console. Enable it under Authentication → Sign-in method → Email/Password, or use Google Sign-In below.';
   }
@@ -74,6 +81,12 @@ function mapFirebaseAuthError(err: unknown): string {
   }
   if (raw.includes('auth/too-many-requests')) {
     return 'Too many attempts. Please wait a moment and try again.';
+  }
+  if (raw.includes('auth/network-request-failed')) {
+    return 'Network error while contacting Firebase Authentication. Check your connection and try again.';
+  }
+  if (raw.includes('auth/invalid-api-key')) {
+    return 'Invalid Firebase API key. Check your VITE_FIREBASE_API_KEY configuration in Vercel environment variables.';
   }
   if (raw.includes('popup-closed-by-user')) {
     return 'Sign-in window was closed before completing authentication.';

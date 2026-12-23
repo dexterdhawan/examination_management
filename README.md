@@ -118,6 +118,22 @@ SGPA = Σ (Course Credits × Grade Point) / Σ (Total Course Credits)
 
 ---
 
+## Deploying to GitHub & Vercel
+
+This repository includes `vercel.json` for SPA route rewrites (preventing 404 errors on `/portal`, `/about`, `/auth`, etc.) and `Cross-Origin-Opener-Policy: same-origin-allow-popups` so Firebase Google Sign-In popups function correctly.
+
+1. **Fix `auth/unauthorized-domain` in Firebase Console (Required):**
+   - Open **Firebase Console** → select your project (`giga-genre-mtpdm` or your own project).
+   - Navigate to **Authentication → Settings → Authorized domains**.
+   - Click **Add domain** and add your exact Vercel hostname (for example, `your-project.vercel.app`, and any custom domain you attach).
+   - *(Note: Preview deployments have unique URLs—use your production domain or add preview domains if testing sign-in on previews.)*
+2. **Enable Sign-In Providers:**
+   - Under **Authentication → Sign-in method**, ensure both **Email/Password** and **Google** are enabled.
+3. **Optional Environment Variables (if using your own Firebase project):**
+   - Add `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`, and `VITE_FIREBASE_DATABASE_ID` in **Vercel → Project Settings → Environment Variables**. When omitted, the app falls back to `firebase-applet-config.json`.
+
+---
+
 ## Security Notes
 
 - Personal email addresses are isolated inside `/users/{uid}` and readable only by the account owner or verified administrators.

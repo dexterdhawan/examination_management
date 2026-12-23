@@ -63,8 +63,8 @@ export const ASSETS = {
   campusBuilding: '/assets/aistudio/1_78efd997.jpg',
   naacBanner: '/assets/aistudio/3_682d6516.jpg',
   wordmarkLogo: '/assets/aistudio/ssu_wordmark_trimmed.png',
-  libraryHall: '/src/assets/images/campus_library_hall_1798018764333.jpg',
-  computerLab: '/src/assets/images/campus_computer_lab_1798018764590.jpg',
+  libraryHall: '/assets/aistudio/library_15a10c5b.jpeg',
+  computerLab: '/assets/aistudio/computerlab_13fc2a25.jpeg',
   crest: '/assets/aistudio/logo_9bdc1e3a.jpg',
 } as const;
 

@@ -344,15 +344,15 @@ export function LandingPage({ onNavigate }: { onNavigate: (route: AppRoute, anch
             <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 dark:border-[#1E2D4A]">
               <SafeImage
                 src={ASSETS.libraryHall}
-                alt="Central Library and Examination Reading Hall overlooking Himalayan pine trees"
-                fallbackTitle="Central Library & Exam Hall"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                alt="Sri Sai University, Palampur Central Library and Reading Hall"
+                fallbackTitle="Central Library & Reading Hall"
+                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
             <figcaption className="mt-4">
               <p className="font-semibold text-slate-900 dark:text-white">Central Library &amp; Reading Hall</p>
               <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Quiet examination seating and research reading spaces overlooking the Dhauladhar foothills.
+                Dedicated study cubicles, reference shelves, and quiet reading hall inside Sri Sai University.
               </p>
             </figcaption>
           </figure>
@@ -394,7 +394,7 @@ export function LandingPage({ onNavigate }: { onNavigate: (route: AppRoute, anch
               Ready to access your examination schedule or grade desk?
             </h2>
             <p className="mt-2.5 text-sm text-slate-200 leading-relaxed">
-              Sign in with your Google account to view your role-specific dashboard for {UNIVERSITY_INFO.fullTitle}.
+              Sign in with your email and password or Google account to view your role-specific dashboard for {UNIVERSITY_INFO.fullTitle}.
             </p>
           </div>
           <button
