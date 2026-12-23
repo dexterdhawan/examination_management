@@ -6,12 +6,12 @@ export function AboutPage({ onNavigate }: { onNavigate: (route: AppRoute) => voi
   return (
     <div className="max-w-5xl mx-auto px-6 py-16 space-y-14">
       <header className="space-y-6 border-b border-slate-200 dark:border-[#1E2D4A] pb-10">
-        <div className="max-w-md rounded-xl overflow-hidden border border-slate-200 dark:border-[#1E2D4A] bg-white">
+        <div className="max-w-sm rounded-xl overflow-hidden border border-slate-200/80 dark:border-[#1E2D4A] bg-[#C81D18] shadow-sm">
           <SafeImage
             src={ASSETS.wordmarkLogo}
             alt="Sri Sai University — Transforming Dreams into Reality"
             fallbackTitle="Sri Sai University, Palampur"
-            className="w-full h-auto object-contain"
+            className="block w-full h-auto object-cover"
           />
         </div>
         <div className="space-y-3">
